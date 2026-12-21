@@ -3,7 +3,6 @@ import { existsSync } from 'node:fs'
 import { loadBlogQa } from '@support/blog-qa'
 import BaseLayout from '@layouts/BaseLayout.astro'
 import BlogComments from '@components/blog/BlogComments'
-import BlogLeadscaptainPopup from '@components/BlogLeadscaptainPopup.astro'
 import Image from '@components/ui/images/Image.astro'
 import { formatDateTime } from '@support/time'
 import { SITE, Settings } from '@/config'
@@ -249,5 +248,4 @@ const articleSchema = {
             }
         </div>
     </div>
-    <BlogLeadscaptainPopup />
 </BaseLayout>
