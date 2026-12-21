@@ -96,13 +96,24 @@ export default {
           const stream = new Blob([gz])
             .stream()
             .pipeThrough(new DecompressionStream("gzip"));
-          return new Response(stream, {
+          const html = new Response(stream, {
             status: 200,
             headers: {
               "content-type": "text/html; charset=utf-8",
               "cache-control": "public, max-age=3600",
             },
           });
+          // Cached articles from old builds still contain both sponsor dialogs.
+          // Remove only those dialogs; keep the shared network script, which
+          // also hides the current site in the unrelated partners list.
+          return new HTMLRewriter()
+            .on('div#lc-popup-card[role="dialog"][aria-label="LeadsCaptain promotion"]', {
+              element(dialog) { dialog.remove(); },
+            })
+            .on('div#lc-net-card[role="dialog"][aria-label="LeadsCaptain promotion"]', {
+              element(dialog) { dialog.remove(); },
+            })
+            .transform(html);
         }
         // Removed post: send readers to the identical laravelcompany.com
         // article, or answer 410 when no equivalent exists there.
